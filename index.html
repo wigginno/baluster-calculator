@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Baluster Spacing Calculator</title>
+    <meta name="description" content="Calculate how many balusters you need and how to space them evenly, including end gaps at posts." />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Baluster Spacing Calculator</h1>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Inputs (inches)</h2>
+        <form id="inputs" class="grid">
+          <label>
+            <span>Section length (between end posts)</span>
+            <input id="sectionLength" type="number" min="0" step="0.01" value="66" />
+          </label>
+          <label>
+            <span>Baluster width</span>
+            <input id="balusterWidth" type="number" min="0" step="0.01" value="1.5" />
+          </label>
+          <fieldset class="range-fieldset">
+            <legend>Gap between balusters (specify acceptable range)</legend>
+            <div class="inline-pair">
+              <label class="inline">
+                <span>Min</span>
+                <input id="minGap" type="number" min="0" step="0.01" value="3" />
+              </label>
+              <label class="inline">
+                <span>Max</span>
+                <input id="maxGap" type="number" min="0" step="0.01" value="4" />
+              </label>
+            </div>
+          </fieldset>
+        </form>
+        <p class="hint">Note: Keep in mind building code mandates a max of 4 inches gap</p>
+      </section>
+
+      <section class="card" id="results">
+        <h2>Recommended Plan</h2>
+        <div id="recommendation" class="recommendation"></div>
+        <details class="details">
+          <summary>How to lay out</summary>
+          <ul id="layoutNotes"></ul>
+        </details>
+      </section>
+
+      <section class="card" id="options">
+        <h2>All Valid Options</h2>
+        <div id="noOptions" class="muted" hidden>No solutions in the specified gap range. Try widening the range or adjusting width/length.</div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Balusters</th>
+                <th>Gap</th>
+                <th>Center-to-center</th>
+                <th>End gap</th>
+              </tr>
+            </thead>
+            <tbody id="optionsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="about">
+        <h2>About</h2>
+        <p>
+          This calculator finds how many balusters fit a railing section with even spacing, including the gaps at both ends (between the outer balusters and the posts),
+          while keeping the gap between balusters within your specified range.
+        </p>
+        <p>
+          Formula: gap = (sectionLength − balusters × balusterWidth) ÷ (balusters + 1)
+        </p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
